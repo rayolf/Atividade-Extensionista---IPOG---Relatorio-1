@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banco de Boas Práticas - Controle Interno</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #1a5f7a;
+        --secondary-color: #159895;
+        --accent-color: #57c5b6;
+        --light-color: #f8f9fa;
+        --dark-color: #343a40;
+        --success-color: #28a745;
+        --danger-color: #dc3545;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f5f5;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        padding: 2rem 0;
+        text-align: center;
+        border-bottom: 4px solid var(--accent-color);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      header p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .main-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .form-section {
+        flex: 1;
+        min-width: 300px;
+        background: white;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-section h2 {
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--accent-color);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: var(--dark-color);
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--accent-color);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(87, 197, 182, 0.2);
+      }
+
+      .form-group textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      button {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      button i {
+        margin-right: 8px;
+      }
+
+      button:hover {
+        background-color: var(--secondary-color);
+      }
+
+      .practices-section {
+        flex: 2;
+        min-width: 300px;
+        background: white;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .practices-section h2 {
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--accent-color);
+      }
+
+      .search-box {
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 12px 12px 12px 40px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+      }
+
+      .search-box i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #777;
+      }
+
+      .practice-card {
+        background-color: var(--light-color);
+        border-left: 4px solid var(--accent-color);
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+        transition: transform 0.3s;
+        position: relative;
+      }
+
+      .practice-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .practice-card h3 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+        padding-right: 30px;
+      }
+
+      .practice-meta {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .practice-content {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed #ddd;
+      }
+
+      .stats {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-around;
+        text-align: center;
+      }
+
+      .stat-item {
+        padding: 10px;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--primary-color);
+      }
+
+      .stat-label {
+        color: #666;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 40px;
+        padding: 20px;
+        color: #666;
+        border-top: 1px solid #ddd;
+      }
+
+      .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        background-color: var(--success-color);
+        color: white;
+        border-radius: 4px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        display: none;
+        z-index: 1000;
+      }
+
+      .notification.error {
+        background-color: var(--danger-color);
+      }
+
+      .confirmation-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        padding: 25px;
+        border-radius: 8px;
+        max-width: 500px;
+        width: 90%;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .modal-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .modal-buttons button {
+        padding: 8px 16px;
+      }
+
+      .btn-cancel {
+        background-color: #6c757d;
+      }
+
+      .btn-confirm {
+        background-color: var(--danger-color);
+      }
+
+      @media (max-width: 768px) {
+        .main-content {
+          flex-direction: column;
+        }
+
+        .stats {
+          flex-direction: column;
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="notification" id="notification">
+      <i class="fas fa-check-circle"></i>
+      <span id="notification-text">Boa prática enviada com sucesso!</span>
+    </div>
+
+    <header>
+      <div class="container">
+        <h1><i class="fas fa-database"></i> Banco de Boas Práticas</h1>
+        <p>
+          Compartilhe e consulte experiências para melhorar os processos de
+          auditoria
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-number" id="total-practices">4</div>
+          <div class="stat-label">Práticas Cadastradas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="total-users">4</div>
+          <div class="stat-label">Auditores Participantes</div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <section class="form-section">
+          <h2>
+            <i class="fas fa-share-square"></i> Compartilhe uma Boa Prática
+          </h2>
+          <form id="practice-form">
+            <div class="form-group">
+              <label for="name">Seu Nome:</label>
+              <input type="text" id="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="management">Gerência de Auditoria:</label>
+              <select id="management" required>
+                <option value="">Selecione uma gerência</option>
+                <option value="GAUD I">GAUD I</option>
+                <option value="GAUD II">GAUD II</option>
+                <option value="GAUD III">GAUD III</option>
+                <option value="GAUD IV">GAUD IV</option>
+                <option value="GAUD V">GAUD V</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="practice">Boas Práticas:</label>
+              <textarea
+                id="practice"
+                placeholder="Descreva aqui as boas práticas identificadas, soluções implementadas, ou lições aprendidas..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit">
+              <i class="fas fa-paper-plane"></i> Enviar Boa Prática
+            </button>
+          </form>
+        </section>
+
+        <section class="practices-section">
+          <h2><i class="fas fa-lightbulb"></i> Boas Práticas Compartilhadas</h2>
+
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Buscar boas práticas..."
+            />
+          </div>
+
+          <div id="practices-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>
+          Banco de Boas Práticas - Secretaria Adjunta de Controle Interno da STC
+          &copy; 2025
+        </p>
+        <p>
+          Esta aplicação demonstra como seria a interface para coleta de boas
+          práticas. Criada para fins acadêmicos. Atividade extensionista do
+          Curso de Análise e Desenvolvimento de Sistemas.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const practiceForm = document.getElementById("practice-form");
+        const practicesList = document.getElementById("practices-list");
+        const searchInput = document.getElementById("search-input");
+        const notification = document.getElementById("notification");
+        const notificationText = document.getElementById("notification-text");
+        const totalPractices = document.getElementById("total-practices");
+        const totalUsers = document.getElementById("total-users");
+        const confirmationModal = document.getElementById("confirmation-modal");
+
+        // Função para formatar a data
+        function formatDate(date) {
+          const day = String(date.getDate()).padStart(2, "0");
+          const month = String(date.getMonth() + 1).padStart(2, "0");
+          const year = date.getFullYear();
+          return `${day}/${month}/${year}`;
+        }
+
+        // Dados de exemplo (em uma aplicação real, viriam do MongoDB)
+        let practices = [
+          {
+            id: 1,
+            practice:
+              "Estabelecer um canal de diálogo transparente com o auditado desde o planejamento de modo a comunicar objetivos, escopo e achados preliminares de forma tempestiva, reduzindo-se a tensão e evitando-se surpresas no relatório final. Essa postura transforma a auditoria em uma ferramenta construtiva de melhoria, fortalecendo a relação do controle com os órgãos gestores e promovendo a adesão às recomendações. Bem como reduzindo a visão tradicional de auditoria como um processo punitivo.",
+          },
+          {
+            id: 2,
+            practice:
+              "A padronização dos papéis de trabalho assegura qualidade e eficiência. Utilizar modelos ou templates uniformes garante que as evidências estejam claramente indexadas e vinculadas aos objetivos auditados. Isso agiliza a supervisão, garante a continuidade do trabalho e fornece uma base sólida para sustentar as conclusões perante os órgãos de controle.",
+          },
+        ];
+
+        // Gerar ID único para novas práticas
+        function generateId() {
+          return practices.length > 0
+            ? Math.max(...practices.map((p) => p.id)) + 1
+            : 1;
+        }
+
+        // Atualizar estatísticas
+        function updateStats() {
+          totalPractices.textContent = practices.length;
+
+          // Contar usuários únicos
+          const uniqueUsers = new Set(practices.map((p) => p.name));
+          totalUsers.textContent = uniqueUsers.size;
+        }
+
+        // Função para mostrar notificação
+        function showNotification(message, isError = false) {
+          notificationText.textContent = message;
+          notification.className = isError
+            ? "notification error"
+            : "notification";
+          notification.style.display = "block";
+          setTimeout(() => {
+            notification.style.display = "none";
+          }, 3000);
+        }
+
+        // Função para renderizar as boas práticas
+        function renderPractices(practicesArray) {
+          practicesList.innerHTML = "";
+
+          if (practicesArray.length === 0) {
+            practicesList.innerHTML =
+              '<div class="practice-card"><p>Nenhuma boa prática encontrada. Seja o primeiro a compartilhar!</p></div>';
+            return;
+          }
+
+          practicesArray.forEach((practice) => {
+            const practiceElement = document.createElement("div");
+            practiceElement.classList.add("practice-card");
+            practiceElement.setAttribute("data-id", practice.id);
+            practiceElement.innerHTML = `
+              <h3>${practice.practice.substring(0, 60)}${
+              practice.practice.length > 60 ? "..." : ""
+            }</h3>
+              <div class="practice-meta">
+              </div>
+              <div class="practice-content">
+                <p>${practice.practice}</p>
+              </div>
+            `;
+            practicesList.appendChild(practiceElement);
+          });
+
+          // Adicionar event listeners para os botões de exclusão
+          document.querySelectorAll(".delete-btn").forEach((btn) => {
+            btn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              const id = parseInt(this.getAttribute("data-id"));
+              openDeleteConfirmation(id);
+            });
+          });
+        }
+
+        // Abrir modal de confirmação de exclusão
+        function openDeleteConfirmation(id) {
+          itemToDelete = id;
+          confirmationModal.style.display = "flex";
+        }
+
+        // Fechar modal de confirmação de exclusão
+        function closeDeleteConfirmation() {
+          confirmationModal.style.display = "none";
+          itemToDelete = null;
+        }
+
+        // Excluir prática
+        function deletePractice(id) {
+          const index = practices.findIndex((p) => p.id === id);
+          if (index !== -1) {
+            practices.splice(index, 1);
+            renderPractices(practices);
+            updateStats();
+            showNotification("Boa prática excluída com sucesso!");
+          }
+        }
+
+        // Inicializar a lista com as práticas de exemplo
+        renderPractices(practices);
+        updateStats();
+
+        // Manipular o envio do formulário
+        practiceForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById("name").value;
+          const management = document.getElementById("management").value;
+          const practiceText = document.getElementById("practice").value;
+
+          // Adicionar a nova prática (em uma aplicação real, enviaria para o MongoDB)
+          practices.unshift({
+            id: generateId(),
+            name,
+            management,
+            practice: practiceText,
+            date: formatDate(new Date()),
+          });
+
+          // Re-renderizar a lista
+          renderPractices(practices);
+          updateStats();
+
+          // Limpar o formulário
+          practiceForm.reset();
+
+          // Mostrar mensagem de sucesso
+          showNotification("Boa prática enviada com sucesso!");
+        });
+
+        // Implementar a funcionalidade de busca
+        searchInput.addEventListener("input", function () {
+          const searchTerm = this.value.toLowerCase();
+
+          if (searchTerm === "") {
+            renderPractices(practices);
+            return;
+          }
+
+          const filteredPractices = practices.filter(
+            (p) =>
+              p.practice.toLowerCase().includes(searchTerm) ||
+              p.name.toLowerCase().includes(searchTerm) ||
+              p.management.toLowerCase().includes(searchTerm) ||
+              p.date.includes(searchTerm)
+          );
+
+          renderPractices(filteredPractices);
+        });
+
+        // Event listeners para o modal de confirmação
+        cancelDeleteBtn.addEventListener("click", closeDeleteConfirmation);
+
+        confirmDeleteBtn.addEventListener("click", function () {
+          if (itemToDelete) {
+            deletePractice(itemToDelete);
+            closeDeleteConfirmation();
+          }
+        });
+
+        // Fechar modal clicando fora dele
+        confirmationModal.addEventListener("click", function (e) {
+          if (e.target === confirmationModal) {
+            closeDeleteConfirmation();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
